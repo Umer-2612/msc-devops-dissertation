@@ -5,6 +5,17 @@
 **Student:** Umer Karachiwala · L00196895 · ATU Donegal, Ireland
 **GitHub:** https://github.com/Umer-2612/msc-devops-dissertation
 
+## Key findings
+
+From 720 dispatched GitHub Actions runs (719 usable, n = 30 per configuration) across HTTPie, got, Retrofit, resty and Gson. Significance uses Wilcoxon signed-rank tests with Bonferroni correction (α = 0.0167). Full tables are in Chapter 5 of `dissertation/DISSERTATION.md`.
+
+- Dependency caching cut CI energy significantly in 3 of 5 projects: Retrofit by 33.85%, Gson by 18.53% and HTTPie by 4.56%. It had no significant effect on got (−1.50%) or resty (+2.91%).
+- The size of the saving followed each project's dependency graph, not its language. resty has two direct dependencies, so there was little for the cache to skip.
+- Workflow consolidation had no significant effect in any project, including HTTPie, the one project where three workflow files were actually merged into one. Merging them saved under 3 J of checkout overhead against a run total of nearly 2,000 J.
+- Caching plus consolidation together (C4) tracked the caching result: Retrofit −33.70%, Gson −21.63%, HTTPie −4.96%, got −2.98%, resty +0.47% (not significant).
+- Runner location mattered far more than any config change. The same pipeline emits about 16.3 times more carbon on Singapore's grid than on Norway's (0.216 vs 0.013 gCO₂eq per HTTPie run).
+- Path filtering was in the C4 design but never exercised, because every run was started with `workflow_dispatch`. Its effect is not measured.
+
 ---
 
 ## What This Is
